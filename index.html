@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>LAXY AI HUB — Create Anything With AI</title>
+  <meta name="description" content="LAXY AI HUB — AI Photo Editing, Wedding Studio, Professional Photos, Marwadi Posters and more.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #080808;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8, 8, 8, 0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffffff, #777777);
+      color: #000;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: #bdbdbd;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: 0.25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #000;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 760px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 100px 24px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 65%);
+      top: -250px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 9px 15px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 100px;
+      background: rgba(255,255,255,0.04);
+      color: #cfcfcf;
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 8vw, 100px);
+      line-height: 0.95;
+      letter-spacing: -5px;
+      margin-bottom: 28px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ffffff, #777777);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: auto;
+      color: #a7a7a7;
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 38px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-buttons .btn {
+      padding: 15px 25px;
+      font-size: 15px;
+    }
+
+    /* SECTION */
+
+    section {
+      padding: 100px 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-heading span {
+      color: #8f8f8f;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(34px, 5vw, 56px);
+      margin-top: 12px;
+      letter-spacing: -2px;
+    }
+
+    .section-heading p {
+      max-width: 600px;
+      margin: 16px auto 0;
+      color: #8e8e8e;
+      line-height: 1.7;
+    }
+
+    /* TOOLS */
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .tool-card {
+      min-height: 250px;
+      padding: 28px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(145deg, rgba(255,255,255,0.055), rgba(255,255,255,0.018));
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255,255,255,0.22);
+      background: linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.025));
+    }
+
+    .tool-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: rgba(255,255,255,0.08);
+      margin-bottom: 25px;
+    }
+
+    .tool-card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .tool-card p {
+      color: #8d8d8d;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .tool-arrow {
+      position: absolute;
+      right: 25px;
+      bottom: 25px;
+      color: #aaa;
+      font-size: 20px;
+    }
+
+    /* HOW IT WORKS */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      padding: 32px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.025);
+    }
+
+    .step-number {
+      font-size: 42px;
+      font-weight: 900;
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    .step h3 {
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: #888;
+      line-height: 1.6;
+    }
+
+    /* BEFORE AFTER */
+
+    .showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .showcase-box {
+      height: 350px;
+      border-radius: 25px;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.12), transparent 35%),
+        #111;
+      color: #777;
+      font-size: 18px;
+    }
+
+    /* PRICING */
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .price-card {
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      background: rgba(255,255,255,0.025);
+    }
+
+    .price-card.featured {
+      border-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .price-card h3 {
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 38px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .price small {
+      font-size: 13px;
+      color: #777;
+      font-weight: normal;
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin-bottom: 25px;
+    }
+
+    .price-card li {
+      color: #999;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 14px;
+    }
+
+    /* FAQ */
+
+    .faq {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    details {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 20px 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    details p {
+      color: #888;
+      line-height: 1.7;
+      padding-top: 15px;
+    }
+
+    /* CTA */
+
+    .cta {
+      text-align: center;
+      padding: 90px 25px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,255,255,0.1), transparent 50%),
+        rgba(255,255,255,0.025);
+    }
+
+    .cta h2 {
+      font-size: clamp(35px, 5vw, 60px);
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      color: #888;
+      margin-bottom: 30px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 45px 24px;
+      color: #777;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .nav-buttons .btn-outline {
+        display: none;
+      }
+
+      .hero {
+        min-height: 650px;
+        padding-top: 80px;
+      }
+
+      .hero h1 {
+        letter-spacing: -3px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .tools-grid,
+      .pricing-grid,
+      .showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .showcase-box {
+        height: 250px;
+      }
+
+      section {
+        padding: 75px 18px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+    <div class="nav-container">
+
+      <a href="#" class="logo">
+        <div class="logo-icon">L</div>
+        <span>LAXY AI HUB</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#tools">AI Tools</a>
+        <a href="#how">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-outline" onclick="loginMessage()">Login</button>
+        <button class="btn btn-primary" onclick="startCreating()">Start Creating</button>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+
+  <header class="hero">
+
+    <div class="hero-content">
+
+      <div class="badge">
+        ✦ AI Creative Studio
+      </div>
+
+      <h1>
+        Create Anything<br>
+        <span class="gradient-text">With AI.</span>
+      </h1>
+
+      <p>
+        Transform your photos, create cinematic wedding memories,
+        design professional portraits and generate stunning
+        Hindi & Marwadi creatives with LAXY AI HUB.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="startCreating()">
+          ✨ Start Creating
+        </button>
+
+        <a href="#tools" class="btn btn-outline">
+          Explore AI Tools →
+        </a>
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- AI TOOLS -->
+
+  <section id="tools">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <span>Powerful AI Tools</span>
+        <h2>Everything Creative.</h2>
+        <p>
+          One creative studio for your photos, weddings,
+          professional images and unique designs.
+        </p>
+      </div>
+
+      <div class="tools-grid">
+
+        <div class="tool-card" onclick="openTool('AI Photo Editor')">
+          <div class="tool-icon">✨</div>
+          <h3>AI Photo Editor</h3>
+          <p>
+            Upload a photo and describe exactly how you
+            want it transformed.
+          </p>
+          <div class="tool-arrow">→</div>
+        </div>
+
+        <div class="tool-card" onclick="openTool('Wedding Studio')">
+          <div class="tool-icon">💍</div>
+          <h3>Wedding Studio</h3>
+          <p>
+            Create cinematic and royal wedding portraits
+            with AI.
+          </p>
+          <div class="tool-arrow">→</div>
+        </div>
+
+        <div class="tool-card" onclick="openTool('Background AI')">
+          <div class="tool-icon">🪄</div>
+          <h3>Background AI</h3>
+          <p>
+            Remove, replace or generate beautiful
+            backgrounds.
+          </p>
+          <div class="tool-arrow">→</div>
+        </div>
+
+        <div class="tool-card" onclick="openTool('Professional Photo')">
+          <div class="tool-icon">👔</div>
+          <h3>Professional Photo</h3>
+          <p>
+            Create professional passport, LinkedIn and
+            resume photos.
+          </p>
+          <div class="tool-arrow">→</div>
+        </div>
+
+        <div class="tool-card" onclick="openTool('Marwadi Poster AI')">
+          <div class="tool-icon">🌵</div>
+          <h3>Marwadi Poster AI</h3>
+          <p>
+            Create beautiful Hindi and Marwadi posters
+            for any occasion.
+          </p>
+          <div class="tool-arrow">→</div>
+        </div>
+
+        <div class="tool-card" onclick="openTool('Old Photo Restore')">
+          <div class="tool-icon">🖼️</div>
+          <h3>Old Photo Restore</h3>
+          <p>
+            Restore, enhance and bring old memories
+            back to life.
+          </p>
+          <div class="tool-arrow">→</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SHOWCASE -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-heading">
+        <span>AI Transformation</span>
+        <h2>From Ordinary to Extraordinary.</h2>
+        <p>
+          Upload your image and let AI transform your creative ideas.
+        </p>
+      </div>
+
+      <div class="showcase">
+
+        <div class="showcase-box">
+          Before
+        </div>
+
+        <div class="showcase-box">
+          AI Result
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- HOW IT WORKS -->
+
+  <section id="how">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <span>Simple Process</span>
+        <h2>Create in 3 Steps.</h2>
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Upload</h3>
+          <p>
+            Upload your photo or start with your creative idea.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>Describe</h3>
+          <p>
+            Tell LAXY AI HUB what you want to create.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Generate</h3>
+          <p>
+            Let AI transform your idea into a stunning creation.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PRICING -->
+
+  <section id="pricing">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <span>Simple Pricing</span>
+        <h2>Choose Your Creative Power.</h2>
+      </div>
+
+      <div class="pricing-grid">
+
+        <div class="price-card">
+          <h3>FREE</h3>
+          <div class="price">₹0 <small>/ forever</small></div>
+
+          <ul>
+            <li>3 AI Credits</li>
+            <li>Basic Tools</li>
+            <li>Standard Quality</li>
+          </ul>
+
+          <button class="btn btn-outline" onclick="startCreating()">
+            Get Started
+          </button>
+        </div>
+
+
+        <div class="price-card">
+          <h3>STARTER</h3>
+          <div class="price">₹99 <small>/ pack</small></div>
+
+          <ul>
+            <li>30 AI Credits</li>
+            <li>All Creative Tools</li>
+            <li>High Quality</li>
+          </ul>
+
+          <button class="btn btn-outline" onclick="comingSoon()">
+            Choose Starter
+          </button>
+        </div>
+
+
+        <div class="price-card featured">
+          <h3>PRO</h3>
+          <div class="price">₹299 <small>/ pack</small></div>
+
+          <ul>
+            <li>120 AI Credits</li>
+            <li>All AI Tools</li>
+            <li>High Quality</li>
+            <li>Priority Generation</li>
+          </ul>
+
+          <button class="btn btn-primary" onclick="comingSoon()">
+            Choose Pro
+          </button>
+        </div>
+
+
+        <div class="price-card">
+          <h3>CREATOR</h3>
+          <div class="price">₹599 <small>/ pack</small></div>
+
+          <ul>
+            <li>300 AI Credits</li>
+            <li>All AI Tools</li>
+            <li>Premium Quality</li>
+            <li>Priority Generation</li>
+          </ul>
+
+          <button class="btn btn-outline" onclick="comingSoon()">
+            Choose Creator
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FAQ -->
+
+  <section id="faq">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <span>Questions</span>
+        <h2>Frequently Asked Questions.</h2>
+      </div>
+
+      <div class="faq">
+
+        <details>
+          <summary>What is LAXY AI HUB?</summary>
+          <p>
+            LAXY AI HUB is an AI creative studio for photo editing,
+            wedding designs, professional photos and creative posters.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I edit my own photos?</summary>
+          <p>
+            Yes. The final version will allow users to upload their
+            own images and transform them using AI.
+          </p>
+        </details>
+
+        <details>
+          <summary>Will AI generation be available?</summary>
+          <p>
+            Yes. AI generation will be connected in the next development
+            stage using a secure server-side AI API.
+          </p>
+        </details>
+
+        <details>
+          <summary>Will online payment be available?</summary>
+          <p>
+            Yes. Razorpay will be integrated later for purchasing
+            AI credits.
+          </p>
+        </details>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="cta">
+
+        <h2>Your Creativity Starts Here.</h2>
+
+        <p>
+          Turn your ideas into stunning AI creations.
+        </p>
+
+        <button class="btn btn-primary" onclick="startCreating()">
+          ✨ Start Creating
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-content">
+
+      <div>
+        © 2026 LAXY AI HUB
+      </div>
+
+      <div>
+        Create Anything With AI.
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    function startCreating() {
+      alert("LAXY AI HUB is getting ready! AI tools will be connected in the next step.");
+    }
+
+    function loginMessage() {
+      alert("Login system will be connected in the next development step.");
+    }
+
+    function openTool(tool) {
+      alert(tool + " will be activated with real AI in the next step.");
+    }
+
+    function comingSoon() {
+      alert("Payment system will be connected with Razorpay in the next step.");
+    }
+
+  </script>
+
+</body>
+</html>
