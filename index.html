@@ -935,5 +935,269 @@
 
   </script>
 
+  <!-- SUPABASE AUTH -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<div id="authModal" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(0,0,0,.85);
+  backdrop-filter:blur(12px);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+">
+
+  <div style="
+    width:100%;
+    max-width:420px;
+    background:#111;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:24px;
+    padding:32px;
+    position:relative;
+  ">
+
+    <button onclick="closeAuth()" style="
+      position:absolute;
+      right:18px;
+      top:15px;
+      background:none;
+      border:0;
+      color:#aaa;
+      font-size:25px;
+      cursor:pointer;
+    ">×</button>
+
+    <div style="text-align:center;margin-bottom:25px;">
+      <div style="
+        width:50px;
+        height:50px;
+        margin:auto;
+        border-radius:15px;
+        background:white;
+        color:black;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-weight:900;
+        font-size:22px;
+      ">L</div>
+
+      <h2 id="authTitle" style="margin-top:18px;">
+        Welcome to LAXY AI HUB
+      </h2>
+
+      <p id="authSubtitle" style="color:#888;margin-top:8px;">
+        Login to start creating with AI.
+      </p>
+    </div>
+
+    <input
+      id="authEmail"
+      type="email"
+      placeholder="Email address"
+      style="
+        width:100%;
+        padding:14px;
+        margin-bottom:12px;
+        border-radius:12px;
+        border:1px solid #333;
+        background:#080808;
+        color:white;
+        outline:none;
+      "
+    >
+
+    <input
+      id="authPassword"
+      type="password"
+      placeholder="Password"
+      style="
+        width:100%;
+        padding:14px;
+        margin-bottom:15px;
+        border-radius:12px;
+        border:1px solid #333;
+        background:#080808;
+        color:white;
+        outline:none;
+      "
+    >
+
+    <button
+      onclick="handleAuth()"
+      style="
+        width:100%;
+        padding:14px;
+        border:0;
+        border-radius:12px;
+        background:white;
+        color:black;
+        font-weight:700;
+        cursor:pointer;
+      "
+    >
+      Continue
+    </button>
+
+    <p id="authMessage" style="
+      text-align:center;
+      margin-top:15px;
+      color:#aaa;
+      font-size:13px;
+    "></p>
+
+    <button
+      onclick="toggleAuthMode()"
+      id="authToggle"
+      style="
+        width:100%;
+        margin-top:15px;
+        background:none;
+        border:0;
+        color:#aaa;
+        cursor:pointer;
+      "
+    >
+      Don't have an account? Sign up
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+  /* ================================
+     LAXY AI HUB - SUPABASE CONFIG
+     ================================ */
+
+  const SUPABASE_URL = "https://jemwxfrlkoizozagfout.supabase.co;
+
+  const SUPABASE_PUBLISHABLE_KEY =
+   "sb_publishable_mfv6J16UpiGi4rOhVLF0_Q_dqhy5bQ9 ;
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY 
+  );
+
+  let loginMode = true;
+
+
+  function openAuth() {
+    document.getElementById("authModal").style.display = "flex";
+  }
+
+
+  function closeAuth() {
+    document.getElementById("authModal").style.display = "none";
+  }
+
+
+  function toggleAuthMode() {
+
+    loginMode = !loginMode;
+
+    document.getElementById("authTitle").textContent =
+      loginMode
+        ? "Welcome to LAXY AI HUB"
+        : "Create your LAXY account";
+
+    document.getElementById("authSubtitle").textContent =
+      loginMode
+        ? "Login to start creating with AI."
+        : "Create an account and get started.";
+
+    document.getElementById("authToggle").textContent =
+      loginMode
+        ? "Don't have an account? Sign up"
+        : "Already have an account? Login";
+
+    document.getElementById("authMessage").textContent = "";
+  }
+
+
+  async function handleAuth() {
+
+    const email =
+      document.getElementById("authEmail").value.trim();
+
+    const password =
+      document.getElementById("authPassword").value;
+
+    const message =
+      document.getElementById("authMessage");
+
+    if (!email || !password) {
+      message.textContent = "Please enter email and password.";
+      return;
+    }
+
+    message.textContent = "Please wait...";
+
+
+    if (loginMode) {
+
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+
+      message.textContent = "Login successful! 🎉";
+
+      setTimeout(() => {
+        closeAuth();
+        alert("Welcome to LAXY AI HUB!");
+      }, 800);
+
+    } else {
+
+      const { data, error } =
+        await supabaseClient.auth.signUp({
+          email,
+          password
+        });
+
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+
+      message.textContent =
+        "Account created! Check your email to verify your account. 📧";
+    }
+  }
+
+
+  async function checkUser() {
+
+    const { data } =
+      await supabaseClient.auth.getUser();
+
+    if (data.user) {
+
+      console.log(
+        "Logged in:",
+        data.user.email
+      );
+
+    }
+  }
+
+
+  checkUser();
+
+</script>
+  
 </body>
-</html>
+
